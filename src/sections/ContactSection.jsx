@@ -294,7 +294,17 @@ export default function ContactSection() {
                     </span>
                     <span className="min-w-0 flex-1">
                       <span className="block text-[0.8rem] text-paper/60">{label}</span>
-                      <span className="block truncate font-[600]">{value}</span>
+                      {/* Long values (the email) wrap after the @ on narrow screens instead of being cut off. */}
+                      <span className="block font-[600] [overflow-wrap:anywhere]">
+                        {value.includes("@") ? (
+                          <>
+                            {value.split("@")[0]}@<wbr />
+                            {value.split("@")[1]}
+                          </>
+                        ) : (
+                          value
+                        )}
+                      </span>
                     </span>
                     <ArrowRight className="size-5 text-paper/50 transition-transform duration-300 group-hover:translate-x-1 group-hover:text-paper" />
                   </a>

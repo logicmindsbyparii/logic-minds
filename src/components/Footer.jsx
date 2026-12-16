@@ -20,9 +20,9 @@ export default function Footer() {
             <LocalTime light />
             <a
               href={`mailto:${site.email}`}
-              className="group flex items-center justify-between gap-4 border-b border-paper/25 pb-4 text-[clamp(1.35rem,1rem+1.3vw,2.2rem)] font-[680] tracking-[-0.02em] transition-colors hover:border-electric"
+              className="group flex items-center justify-between gap-4 border-b border-paper/25 pb-4 text-[clamp(1.05rem,0.5rem+2.6vw,2.2rem)] font-[680] lg:text-[clamp(1.3rem,-0.4rem+2.4vw,1.8rem)] tracking-[-0.02em] transition-colors hover:border-electric"
             >
-              <span className="truncate">{site.email}</span>
+              <span className="min-w-0 truncate">{site.email}</span>
               <ArrowUpRight className="size-7 shrink-0 transition-transform duration-300 group-hover:translate-x-1 group-hover:-translate-y-1" />
             </a>
             <a href="#contact" onClick={go("contact")} className="btn btn-primary self-start">

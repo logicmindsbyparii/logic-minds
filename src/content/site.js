@@ -7,9 +7,9 @@ export const site = {
   description:
     "Logic Minds runs social media and digital marketing, and builds the CRMs, ERPs, hospital systems and apps businesses run on. One team in Surat, from first like to final invoice.",
   city: "Surat, Gujarat",
-  email: "hello@logicminds.in",
-  phone: "+91 00000 00000", // TODO: real number
-  whatsapp: "910000000000", // TODO: real WhatsApp number, digits only with country code
+  email: "logicmindsbyparii@gmail.com",
+  phone: "+91 78028 46884",
+  whatsapp: "917802846884", // digits only, with country code
   address: "Surat, Gujarat, India",
   mapUrl: "https://maps.google.com/?q=Surat,Gujarat",
   url: "https://logicminds.in",

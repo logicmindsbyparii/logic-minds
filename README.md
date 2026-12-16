@@ -21,10 +21,10 @@ Open `src/content/site.js`:
 
 | Field | Now | What happens |
 | --- | --- | --- |
-| `phone` | `+91 00000 00000` (placeholder) | Hidden everywhere until it's a real number |
-| `whatsapp` | `910000000000` (placeholder) | Hidden; the contact form uses email until it's set |
+| `phone` | `+91 78028 46884` | Shown as a Call link in Contact |
+| `whatsapp` | `917802846884` | WhatsApp link in Contact and the form's "Send on WhatsApp" button |
 | `social` | URLs empty | Social links appear only once a URL is added |
-| `email` | `hello@logicminds.in` | Check it is the right inbox |
+| `email` | `logicmindsbyparii@gmail.com` | Footer, Contact and the contact form |
 
 The contact form validates in the browser, then opens the visitor's email app (or WhatsApp, once a number is set) with the message already written. It does **not** send anything by itself, and it tells the visitor so. To receive form submissions directly, connect a form service or a backend later.
 
