@@ -12,7 +12,7 @@ export const site = {
   whatsapp: "917802846884", // digits only, with country code
   address: "Surat, Gujarat, India",
   mapUrl: "https://maps.google.com/?q=Surat,Gujarat",
-  url: "https://logicminds.in",
+  url: "https://logic-minds.vercel.app",
   hours: { days: [1, 2, 3, 4, 5, 6], open: 10, close: 19, label: "Mon to Sat, 10 am to 7 pm" },
   // Only entries with a url are shown.
   social: [

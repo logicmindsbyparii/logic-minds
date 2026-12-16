@@ -376,7 +376,7 @@ const TERMINAL = [
   ["dist/assets/index.js", "dim"],
   ["✓ built for production", "ok"],
   ["$ deploy --prod", "cmd"],
-  ["✓ Live at https://logicminds.in", "live"],
+  ["✓ Live at https://logic-minds.vercel.app", "live"],
 ];
 
 export function drawTerminal(ctx, w, h, lines) {

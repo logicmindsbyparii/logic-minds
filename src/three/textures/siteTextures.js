@@ -302,7 +302,7 @@ export function makeChromeTexture(live) {
     ctx.arc(w / 2 - pw / 2 + 35, h / 2 - 4, 6, Math.PI, 0);
     ctx.stroke();
     ctx.restore();
-    text(ctx, live ? "https://logicminds.in" : "localhost:5173", w / 2 - pw / 2 + 60, h / 2 + 8, {
+    text(ctx, live ? "https://logic-minds.vercel.app" : "localhost:5173", w / 2 - pw / 2 + 60, h / 2 + 8, {
       f: font(500, 21, F.mono),
       color: C.paper,
       alpha: 0.85,
