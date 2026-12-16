@@ -145,7 +145,8 @@ function FeaturedRail({ onOpen }) {
   useLayoutEffect(() => {
     if (reduced) return;
     const mm = gsap.matchMedia();
-    mm.add("(min-width: 1024px)", () => {
+    // Only on wide landscape screens: on a tall portrait tablet the pinned rail left a large empty gap.
+    mm.add("(min-width: 1024px) and (orientation: landscape)", () => {
       const cards = gsap.utils.toArray(track.current.querySelectorAll("[data-card]"));
       const distance = () => track.current.scrollWidth - window.innerWidth;
       const tween = gsap.to(track.current, {
@@ -176,12 +177,12 @@ function FeaturedRail({ onOpen }) {
   }, [reduced]);
 
   return (
-    <div ref={wrap} className="relative overflow-hidden lg:flex lg:h-svh lg:flex-col lg:justify-center">
+    <div ref={wrap} className="relative overflow-hidden lg:portrait:mt-12 rail:flex rail:h-svh rail:flex-col rail:justify-center">
       <div
         ref={track}
-        className="no-scrollbar flex snap-x snap-mandatory gap-5 overflow-x-auto px-[clamp(1.1rem,4vw,3.5rem)] pb-6 will-change-transform lg:snap-none lg:gap-10 lg:overflow-visible lg:pr-[20vw] lg:pl-[clamp(1.1rem,4vw,3.5rem)]"
+        className="no-scrollbar flex snap-x snap-mandatory gap-5 overflow-x-auto px-[clamp(1.1rem,4vw,3.5rem)] pb-6 will-change-transform rail:snap-none rail:gap-10 rail:overflow-visible rail:pr-[20vw] rail:pl-[clamp(1.1rem,4vw,3.5rem)]"
       >
-        <div className="hidden shrink-0 flex-col justify-center lg:flex lg:w-[26vw]">
+        <div className="hidden shrink-0 flex-col justify-center rail:flex rail:w-[26vw]">
           <p className="type-mono text-tech">Live client sites</p>
           <p className="type-display-2 mt-4 max-w-[12ch]">Real screens from real launches.</p>
           <p className="mt-4 max-w-[30ch] text-ink-soft">Scroll to move through them. Open any project for the details.</p>
@@ -190,7 +191,7 @@ function FeaturedRail({ onOpen }) {
           <article
             key={p.slug}
             data-card
-            className="w-[82vw] shrink-0 snap-center sm:w-[60vw] lg:w-[46vw] xl:w-[40vw]"
+            className="w-[82vw] shrink-0 snap-center sm:w-[60vw] rail:w-[46vw] rail:xl:w-[40vw]"
             style={{ transformOrigin: "center" }}
           >
             <button

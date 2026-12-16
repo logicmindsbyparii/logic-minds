@@ -45,7 +45,7 @@ function ChapterIndicator({ innerRef, onJump }) {
     <nav
       ref={innerRef}
       aria-label="Story chapters"
-      className="pointer-events-auto absolute right-4 bottom-20 z-20 hidden opacity-0 transition-opacity duration-500 md:block lg:right-8"
+      className="pointer-events-auto absolute right-8 bottom-20 z-20 hidden opacity-0 transition-opacity duration-500 rail:block"
     >
       <div className="relative flex flex-col gap-5 pl-5">
         <span className="absolute top-1 bottom-1 left-0 w-px bg-[color:var(--hero-ink)] opacity-20" />

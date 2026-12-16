@@ -1,5 +1,8 @@
 @import "tailwindcss";
 
+/* Wide landscape screens: where the Projects rail pins and scrolls sideways. */
+@custom-variant rail (@media (min-width: 1024px) and (orientation: landscape));
+
 /*
   Logic Minds: the five-colour brand system.
   Warm architectural paper, deep navy ink, electric blue for action,
