@@ -64,9 +64,16 @@ export default function AboutSection() {
           <figure data-reveal className="lg:col-span-4">
             <div className="overflow-hidden rounded-[1.75rem] bg-neutral">
               <img
-                src="/assets/founder.jpeg"
+                src="/team/founder.jpeg"
                 alt="The founder of Logic Minds at a business networking meeting"
                 loading="lazy"
+                // One retry if the first request fails (a dropped connection would otherwise leave a broken image).
+                onError={(e) => {
+                  const img = e.currentTarget;
+                  if (img.dataset.retried) return;
+                  img.dataset.retried = "1";
+                  img.src = `/team/founder.jpeg?retry=${Date.now()}`;
+                }}
                 width="853"
                 height="1280"
                 className="aspect-[4/5] w-full object-cover object-bottom transition-transform duration-[1.2s] ease-[var(--ease-out-expo)] hover:scale-[1.03]"
