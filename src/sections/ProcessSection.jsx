@@ -54,7 +54,7 @@ export default function ProcessSection() {
         <LazyCanvas id="process" load={scenes.process} className="absolute inset-0" progressRef={progressRef} />
 
         <div className="pointer-events-none absolute inset-0 flex flex-col justify-between pt-28 pb-8 md:pt-32 md:pb-12">
-          <div className="container-site">
+          <div className="container-site 2xl:max-w-none 2xl:px-[6.5vw]">
             <Kicker>Our process</Kicker>
             <h2 id="process-title" className="mt-5 flex flex-wrap items-center gap-x-3 gap-y-1 text-[clamp(1.5rem,0.8rem+2.4vw,3.4rem)] leading-none font-[760] tracking-[-0.04em] uppercase [font-stretch:112%]">
               {process.map((p, i) => (
@@ -68,7 +68,7 @@ export default function ProcessSection() {
             </h2>
           </div>
 
-          <div className="container-site">
+          <div className="container-site 2xl:max-w-none 2xl:px-[6.5vw]">
             <div className="max-w-[30rem] rounded-[1.5rem] border border-line bg-paper/92 p-6 md:p-8" aria-live="polite">
               <AnimatePresence mode="wait">
                 <motion.div

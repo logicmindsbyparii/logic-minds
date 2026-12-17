@@ -239,8 +239,9 @@ export default function HeroSection({ onReady, started }) {
 
         {/* Landing */}
         <div ref={landingRef} className="absolute inset-0 z-10 flex flex-col justify-end pb-[9svh] md:pb-[10svh]">
-          {/* One column on the left, so the copy never sits on top of the robot and the browser. */}
-          <div className="container-site">
+          {/* One column on the left, so the copy never sits on top of the robot and the browser.
+              Past 1536px the copy follows the screen edge, not the centred container, because the 3D scene is framed to the screen. */}
+          <div className="container-site 2xl:max-w-none 2xl:px-[6.5vw]">
             <div className="max-w-[min(100%,46rem)]">
               <p data-fade className="type-mono mb-5 flex items-center gap-2.5 text-tech">
                 <span className="size-2 rounded-full bg-electric anim-live" />
@@ -270,7 +271,7 @@ export default function HeroSection({ onReady, started }) {
               ref={(el) => (chapterRefs.current[i] = el)}
               className="invisible pointer-events-none absolute inset-0 z-10 flex flex-col justify-start pt-24 md:justify-end md:pt-0 md:pb-[10svh]"
             >
-              <div className="container-site">
+              <div className="container-site 2xl:max-w-none 2xl:px-[6.5vw]">
                 <div className="max-w-[min(100%,34rem)]">
                   <p data-fade className="type-mono mb-4 flex items-center gap-2.5" style={{ color: "var(--hero-ink)" }}>
                     <span className="h-px w-8 bg-electric" />

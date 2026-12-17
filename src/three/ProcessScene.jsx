@@ -108,9 +108,10 @@ function Launch({ k }) {
   const trail = useRef();
   useFrame(({ clock }) => {
     const p = smooth(0.1, 1, k.current);
-    panel.current.position.y = 0.6 + p * 0.9 + Math.sin(clock.elapsedTime * 1.5) * 0.04 * p;
-    trail.current.scale.y = Math.max(0.001, p * 1.4);
-    trail.current.position.y = 0.2 + p * 0.7;
+    // A shorter lift than before, so the launched screen stays below the section heading.
+    panel.current.position.y = 0.6 + p * 0.25 + Math.sin(clock.elapsedTime * 1.5) * 0.04 * p;
+    trail.current.scale.y = Math.max(0.001, p * 0.75);
+    trail.current.position.y = 0.2 + p * 0.375;
   });
   return (
     <group>
@@ -221,9 +222,14 @@ function Pipeline({ progressRef }) {
     const stepped = (Math.floor(f) + smooth(0.3, 0.7, f - Math.floor(f))) / (NODES.length - 1);
     PATH.getPoint(portrait ? Math.min(stepped, 1) : THREE.MathUtils.clamp(p * 0.92 + 0.04, 0, 1), look);
     const back = portrait ? 9.5 : 6.6;
-    cam.set(look.x * (portrait ? 1 : 0.55) + pointer.x * 0.4, 2.9 + pointer.y * 0.2, back);
+    // Landscape: at the start, frame the path to the left so the first station sits right of the step card;
+    // the shift fades out along the path so the last station is not pushed off the right edge.
+    const shift = portrait ? 0 : -1.1 * (1 - p);
+    cam.set(look.x * (portrait ? 1 : 0.55) + shift + pointer.x * 0.4, 2.9 + pointer.y * 0.2, back);
     camera.position.lerp(cam, 1 - Math.exp(-dt * 4));
-    camera.lookAt(look.x * (portrait ? 1 : 0.75), 0.6, 0);
+    // Short landscape screens (about 720px tall): aim a little higher so the scene sits lower, clear of the heading.
+    const lift = portrait ? 0 : THREE.MathUtils.clamp((900 - size.height) / 180, 0, 1) * 0.35;
+    camera.lookAt(look.x * (portrait ? 1 : 0.75) + shift, 0.6 + lift, 0);
   });
 
   return (
